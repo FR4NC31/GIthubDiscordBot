@@ -7,6 +7,7 @@ import { fileURLToPath } from 'url'
 import { Client, Collection, GatewayIntentBits } from 'discord.js'
 import { registerCommands } from './handlers/registerCommands.js'
 import { interactionHandler } from './handlers/interactionHandlers.js'
+import { startWebhookServer } from './handlers/webhookHandler.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -34,6 +35,7 @@ interactionHandler(client)
 
 client.once('ready', () => {
     console.log(`Logged in as ${client.user.tag}`)
+    startWebhookServer(client)
 })
 
 client.login(process.env.DISCORD_TOKEN)

@@ -36,7 +36,11 @@ export async function execute(interaction) {
 
     await interaction.editReply({ embeds: [embed] });
   } catch (error) {
-    console.error(error);
-    await interaction.editReply('❌ An error occurred while fetching repository information.');
+    if (error.status === 404) {
+      await interaction.editReply(`❌ Repository **${owner}/${name}** not found.`);
+    } else {
+      console.error(error);
+      await interaction.editReply('❌ An error occurred while fetching repository information.');
+    }
   }
 }
